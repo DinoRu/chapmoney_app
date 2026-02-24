@@ -22,7 +22,7 @@ mixin _$TransferHistoryEvent {
     required TResult Function() loadTransactions,
     required TResult Function() loadMore,
     required TResult Function() refresh,
-    required TResult Function(String? status) filterByStatus,
+    required TResult Function(TransactionStatus? status) filterByStatus,
     required TResult Function() clearFilter,
     required TResult Function(String transactionId, String newStatus)
     updateTransactionStatus,
@@ -32,7 +32,7 @@ mixin _$TransferHistoryEvent {
     TResult? Function()? loadTransactions,
     TResult? Function()? loadMore,
     TResult? Function()? refresh,
-    TResult? Function(String? status)? filterByStatus,
+    TResult? Function(TransactionStatus? status)? filterByStatus,
     TResult? Function()? clearFilter,
     TResult? Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -42,7 +42,7 @@ mixin _$TransferHistoryEvent {
     TResult Function()? loadTransactions,
     TResult Function()? loadMore,
     TResult Function()? refresh,
-    TResult Function(String? status)? filterByStatus,
+    TResult Function(TransactionStatus? status)? filterByStatus,
     TResult Function()? clearFilter,
     TResult Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -160,7 +160,7 @@ class _$LoadTransactionsImpl
     required TResult Function() loadTransactions,
     required TResult Function() loadMore,
     required TResult Function() refresh,
-    required TResult Function(String? status) filterByStatus,
+    required TResult Function(TransactionStatus? status) filterByStatus,
     required TResult Function() clearFilter,
     required TResult Function(String transactionId, String newStatus)
     updateTransactionStatus,
@@ -174,7 +174,7 @@ class _$LoadTransactionsImpl
     TResult? Function()? loadTransactions,
     TResult? Function()? loadMore,
     TResult? Function()? refresh,
-    TResult? Function(String? status)? filterByStatus,
+    TResult? Function(TransactionStatus? status)? filterByStatus,
     TResult? Function()? clearFilter,
     TResult? Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -188,7 +188,7 @@ class _$LoadTransactionsImpl
     TResult Function()? loadTransactions,
     TResult Function()? loadMore,
     TResult Function()? refresh,
-    TResult Function(String? status)? filterByStatus,
+    TResult Function(TransactionStatus? status)? filterByStatus,
     TResult Function()? clearFilter,
     TResult Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -302,7 +302,7 @@ class _$LoadMoreImpl with DiagnosticableTreeMixin implements _LoadMore {
     required TResult Function() loadTransactions,
     required TResult Function() loadMore,
     required TResult Function() refresh,
-    required TResult Function(String? status) filterByStatus,
+    required TResult Function(TransactionStatus? status) filterByStatus,
     required TResult Function() clearFilter,
     required TResult Function(String transactionId, String newStatus)
     updateTransactionStatus,
@@ -316,7 +316,7 @@ class _$LoadMoreImpl with DiagnosticableTreeMixin implements _LoadMore {
     TResult? Function()? loadTransactions,
     TResult? Function()? loadMore,
     TResult? Function()? refresh,
-    TResult? Function(String? status)? filterByStatus,
+    TResult? Function(TransactionStatus? status)? filterByStatus,
     TResult? Function()? clearFilter,
     TResult? Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -330,7 +330,7 @@ class _$LoadMoreImpl with DiagnosticableTreeMixin implements _LoadMore {
     TResult Function()? loadTransactions,
     TResult Function()? loadMore,
     TResult Function()? refresh,
-    TResult Function(String? status)? filterByStatus,
+    TResult Function(TransactionStatus? status)? filterByStatus,
     TResult Function()? clearFilter,
     TResult Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -444,7 +444,7 @@ class _$RefreshImpl with DiagnosticableTreeMixin implements _Refresh {
     required TResult Function() loadTransactions,
     required TResult Function() loadMore,
     required TResult Function() refresh,
-    required TResult Function(String? status) filterByStatus,
+    required TResult Function(TransactionStatus? status) filterByStatus,
     required TResult Function() clearFilter,
     required TResult Function(String transactionId, String newStatus)
     updateTransactionStatus,
@@ -458,7 +458,7 @@ class _$RefreshImpl with DiagnosticableTreeMixin implements _Refresh {
     TResult? Function()? loadTransactions,
     TResult? Function()? loadMore,
     TResult? Function()? refresh,
-    TResult? Function(String? status)? filterByStatus,
+    TResult? Function(TransactionStatus? status)? filterByStatus,
     TResult? Function()? clearFilter,
     TResult? Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -472,7 +472,7 @@ class _$RefreshImpl with DiagnosticableTreeMixin implements _Refresh {
     TResult Function()? loadTransactions,
     TResult Function()? loadMore,
     TResult Function()? refresh,
-    TResult Function(String? status)? filterByStatus,
+    TResult Function(TransactionStatus? status)? filterByStatus,
     TResult Function()? clearFilter,
     TResult Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -540,7 +540,7 @@ abstract class _$$FilterByStatusImplCopyWith<$Res> {
     $Res Function(_$FilterByStatusImpl) then,
   ) = __$$FilterByStatusImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String? status});
+  $Res call({TransactionStatus? status});
 }
 
 /// @nodoc
@@ -562,7 +562,7 @@ class __$$FilterByStatusImplCopyWithImpl<$Res>
         status: freezed == status
             ? _value.status
             : status // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as TransactionStatus?,
       ),
     );
   }
@@ -576,7 +576,7 @@ class _$FilterByStatusImpl
   const _$FilterByStatusImpl({this.status});
 
   @override
-  final String? status;
+  final TransactionStatus? status;
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
@@ -619,7 +619,7 @@ class _$FilterByStatusImpl
     required TResult Function() loadTransactions,
     required TResult Function() loadMore,
     required TResult Function() refresh,
-    required TResult Function(String? status) filterByStatus,
+    required TResult Function(TransactionStatus? status) filterByStatus,
     required TResult Function() clearFilter,
     required TResult Function(String transactionId, String newStatus)
     updateTransactionStatus,
@@ -633,7 +633,7 @@ class _$FilterByStatusImpl
     TResult? Function()? loadTransactions,
     TResult? Function()? loadMore,
     TResult? Function()? refresh,
-    TResult? Function(String? status)? filterByStatus,
+    TResult? Function(TransactionStatus? status)? filterByStatus,
     TResult? Function()? clearFilter,
     TResult? Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -647,7 +647,7 @@ class _$FilterByStatusImpl
     TResult Function()? loadTransactions,
     TResult Function()? loadMore,
     TResult Function()? refresh,
-    TResult Function(String? status)? filterByStatus,
+    TResult Function(TransactionStatus? status)? filterByStatus,
     TResult Function()? clearFilter,
     TResult Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -705,9 +705,10 @@ class _$FilterByStatusImpl
 }
 
 abstract class _FilterByStatus implements TransferHistoryEvent {
-  const factory _FilterByStatus({final String? status}) = _$FilterByStatusImpl;
+  const factory _FilterByStatus({final TransactionStatus? status}) =
+      _$FilterByStatusImpl;
 
-  String? get status;
+  TransactionStatus? get status;
 
   /// Create a copy of TransferHistoryEvent
   /// with the given fields replaced by the non-null parameter values.
@@ -769,7 +770,7 @@ class _$ClearFilterImpl with DiagnosticableTreeMixin implements _ClearFilter {
     required TResult Function() loadTransactions,
     required TResult Function() loadMore,
     required TResult Function() refresh,
-    required TResult Function(String? status) filterByStatus,
+    required TResult Function(TransactionStatus? status) filterByStatus,
     required TResult Function() clearFilter,
     required TResult Function(String transactionId, String newStatus)
     updateTransactionStatus,
@@ -783,7 +784,7 @@ class _$ClearFilterImpl with DiagnosticableTreeMixin implements _ClearFilter {
     TResult? Function()? loadTransactions,
     TResult? Function()? loadMore,
     TResult? Function()? refresh,
-    TResult? Function(String? status)? filterByStatus,
+    TResult? Function(TransactionStatus? status)? filterByStatus,
     TResult? Function()? clearFilter,
     TResult? Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -797,7 +798,7 @@ class _$ClearFilterImpl with DiagnosticableTreeMixin implements _ClearFilter {
     TResult Function()? loadTransactions,
     TResult Function()? loadMore,
     TResult Function()? refresh,
-    TResult Function(String? status)? filterByStatus,
+    TResult Function(TransactionStatus? status)? filterByStatus,
     TResult Function()? clearFilter,
     TResult Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -963,7 +964,7 @@ class _$UpdateTransactionStatusImpl
     required TResult Function() loadTransactions,
     required TResult Function() loadMore,
     required TResult Function() refresh,
-    required TResult Function(String? status) filterByStatus,
+    required TResult Function(TransactionStatus? status) filterByStatus,
     required TResult Function() clearFilter,
     required TResult Function(String transactionId, String newStatus)
     updateTransactionStatus,
@@ -977,7 +978,7 @@ class _$UpdateTransactionStatusImpl
     TResult? Function()? loadTransactions,
     TResult? Function()? loadMore,
     TResult? Function()? refresh,
-    TResult? Function(String? status)? filterByStatus,
+    TResult? Function(TransactionStatus? status)? filterByStatus,
     TResult? Function()? clearFilter,
     TResult? Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -991,7 +992,7 @@ class _$UpdateTransactionStatusImpl
     TResult Function()? loadTransactions,
     TResult Function()? loadMore,
     TResult Function()? refresh,
-    TResult Function(String? status)? filterByStatus,
+    TResult Function(TransactionStatus? status)? filterByStatus,
     TResult Function()? clearFilter,
     TResult Function(String transactionId, String newStatus)?
     updateTransactionStatus,
@@ -1073,7 +1074,7 @@ mixin _$TransferHistoryState {
     required TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )
     loaded,
     required TResult Function(String message) error,
@@ -1085,7 +1086,7 @@ mixin _$TransferHistoryState {
     TResult? Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult? Function(String message)? error,
@@ -1097,7 +1098,7 @@ mixin _$TransferHistoryState {
     TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult Function(String message)? error,
@@ -1207,7 +1208,7 @@ class _$InitialImpl with DiagnosticableTreeMixin implements _Initial {
     required TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )
     loaded,
     required TResult Function(String message) error,
@@ -1223,7 +1224,7 @@ class _$InitialImpl with DiagnosticableTreeMixin implements _Initial {
     TResult? Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult? Function(String message)? error,
@@ -1239,7 +1240,7 @@ class _$InitialImpl with DiagnosticableTreeMixin implements _Initial {
     TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult Function(String message)? error,
@@ -1348,7 +1349,7 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
     required TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )
     loaded,
     required TResult Function(String message) error,
@@ -1364,7 +1365,7 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
     TResult? Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult? Function(String message)? error,
@@ -1380,7 +1381,7 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
     TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult Function(String message)? error,
@@ -1444,7 +1445,7 @@ abstract class _$$TransferHistoryLoadedImplCopyWith<$Res> {
   $Res call({
     List<Transaction> transactions,
     bool hasMore,
-    String? statusFilter,
+    TransactionStatus? statusFilter,
   });
 }
 
@@ -1480,7 +1481,7 @@ class __$$TransferHistoryLoadedImplCopyWithImpl<$Res>
         statusFilter: freezed == statusFilter
             ? _value.statusFilter
             : statusFilter // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as TransactionStatus?,
       ),
     );
   }
@@ -1508,7 +1509,7 @@ class _$TransferHistoryLoadedImpl
   @override
   final bool hasMore;
   @override
-  final String? statusFilter;
+  final TransactionStatus? statusFilter;
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
@@ -1567,7 +1568,7 @@ class _$TransferHistoryLoadedImpl
     required TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )
     loaded,
     required TResult Function(String message) error,
@@ -1583,7 +1584,7 @@ class _$TransferHistoryLoadedImpl
     TResult? Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult? Function(String message)? error,
@@ -1599,7 +1600,7 @@ class _$TransferHistoryLoadedImpl
     TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult Function(String message)? error,
@@ -1653,12 +1654,12 @@ abstract class TransferHistoryLoaded implements TransferHistoryState {
   const factory TransferHistoryLoaded({
     required final List<Transaction> transactions,
     required final bool hasMore,
-    final String? statusFilter,
+    final TransactionStatus? statusFilter,
   }) = _$TransferHistoryLoadedImpl;
 
   List<Transaction> get transactions;
   bool get hasMore;
-  String? get statusFilter;
+  TransactionStatus? get statusFilter;
 
   /// Create a copy of TransferHistoryState
   /// with the given fields replaced by the non-null parameter values.
@@ -1750,7 +1751,7 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
     required TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )
     loaded,
     required TResult Function(String message) error,
@@ -1766,7 +1767,7 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
     TResult? Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult? Function(String message)? error,
@@ -1782,7 +1783,7 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
     TResult Function(
       List<Transaction> transactions,
       bool hasMore,
-      String? statusFilter,
+      TransactionStatus? statusFilter,
     )?
     loaded,
     TResult Function(String message)? error,

@@ -106,14 +106,14 @@ class TransactionRepository {
   Future<List<Transaction>> getTransactions({
     int page = 1,
     int limit = 100,
-    String? status,
+    TransactionStatus? status,
   }) => _guard('getTransactions', () async {
     final response = await _apiClient.get(
       '/transactions',
       queryParameters: {
         'page': page,
         'limit': limit,
-        if (status != null) 'status': status,
+        if (status != null) 'status': status.apiValue,
       },
     );
 

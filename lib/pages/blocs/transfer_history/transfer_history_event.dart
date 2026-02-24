@@ -16,8 +16,9 @@ class TransferHistoryEvent with _$TransferHistoryEvent {
   const factory TransferHistoryEvent.refresh() = _Refresh;
 
   /// Filtrer par statut
-  const factory TransferHistoryEvent.filterByStatus({String? status}) =
-      _FilterByStatus;
+  const factory TransferHistoryEvent.filterByStatus({
+    TransactionStatus? status,
+  }) = _FilterByStatus;
 
   /// Effacer le filtre
   const factory TransferHistoryEvent.clearFilter() = _ClearFilter;

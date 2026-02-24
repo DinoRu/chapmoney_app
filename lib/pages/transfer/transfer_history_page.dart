@@ -115,7 +115,7 @@ class _TransferHistoryView extends StatelessWidget {
     BuildContext context,
     List<Transaction> transactions,
     bool hasMore,
-    String? statusFilter,
+    TransactionStatus? statusFilter,
   ) {
     if (transactions.isEmpty) {
       return _buildEmpty(context);
@@ -186,26 +186,30 @@ class _TransferHistoryView extends StatelessWidget {
   // FILTER BADGE
   // ============================================
 
-  Widget _buildFilterBadge(BuildContext context, String status) {
+  Widget _buildFilterBadge(BuildContext context, TransactionStatus status) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: _getStatusColor(status).withOpacity(0.1),
+        color: _getStatusColor(status.apiValue).withOpacity(0.1),
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: _getStatusColor(status)),
+        border: Border.all(color: _getStatusColor(status.apiValue)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.filter_list, size: 16.w, color: _getStatusColor(status)),
+          Icon(
+            Icons.filter_list,
+            size: 16.w,
+            color: _getStatusColor(status.apiValue),
+          ),
           SizedBox(width: 8.w),
           Text(
-            'Filtre: ${_getStatusLabel(status)}',
+            'Filtre: ${_getStatusLabel(status.apiValue)}',
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w600,
-              color: _getStatusColor(status),
+              color: _getStatusColor(status.apiValue),
             ),
           ),
           SizedBox(width: 8.w),
@@ -218,7 +222,7 @@ class _TransferHistoryView extends StatelessWidget {
             child: Icon(
               Icons.close,
               size: 16.w,
-              color: _getStatusColor(status),
+              color: _getStatusColor(status.apiValue),
             ),
           ),
         ],
@@ -490,7 +494,7 @@ class _TransferHistoryView extends StatelessWidget {
                     _buildFilterOption(
                       context,
                       sheetContext,
-                      'Effectuée',
+                      TransactionStatus.completed,
                       'Effectués',
                       Icons.check_circle,
                       Colors.green,
@@ -498,7 +502,7 @@ class _TransferHistoryView extends StatelessWidget {
                     _buildFilterOption(
                       context,
                       sheetContext,
-                      'Dépôt confirmé',
+                      TransactionStatus.fundsDeposited,
                       'Dépôt confirmé',
                       Icons.account_balance_wallet,
                       Colors.orange,
@@ -506,7 +510,7 @@ class _TransferHistoryView extends StatelessWidget {
                     _buildFilterOption(
                       context,
                       sheetContext,
-                      'Expirée',
+                      TransactionStatus.expired,
                       'Expirés',
                       Icons.timer_off,
                       Colors.red,
@@ -514,7 +518,7 @@ class _TransferHistoryView extends StatelessWidget {
                     _buildFilterOption(
                       context,
                       sheetContext,
-                      'Annulée',
+                      TransactionStatus.cancelled,
                       'Annulés',
                       Icons.cancel,
                       Colors.grey,
@@ -532,7 +536,7 @@ class _TransferHistoryView extends StatelessWidget {
   Widget _buildFilterOption(
     BuildContext context,
     BuildContext sheetContext,
-    String? status,
+    TransactionStatus? status,
     String label,
     IconData icon,
     Color color,

@@ -22,7 +22,7 @@ class TransferHistoryBloc
 
   static const int _pageSize = 20;
   int _currentPage = 1;
-  String? _currentStatusFilter;
+  TransactionStatus? _currentStatusFilter;
 
   late final StreamSubscription<void> _transferCompletedSub;
   late final StreamSubscription<TransactionStatusEvent> _wsStatusSub;

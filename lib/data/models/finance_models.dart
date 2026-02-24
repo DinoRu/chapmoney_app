@@ -182,6 +182,21 @@ extension TransactionStatusExtension on TransactionStatus {
         throw ArgumentError('Unknown TransactionStatus: $value');
     }
   }
+
+  String get apiValue {
+    switch (this) {
+      case TransactionStatus.completed:
+        return 'COMPLETED';
+      case TransactionStatus.fundsDeposited:
+        return 'FUNDS_DEPOSITED';
+      case TransactionStatus.inProgress:
+        return 'IN_PROGRESS';
+      case TransactionStatus.expired:
+        return 'EXPIRED';
+      case TransactionStatus.cancelled:
+        return 'CANCELLED';
+    }
+  }
 }
 
 @freezed

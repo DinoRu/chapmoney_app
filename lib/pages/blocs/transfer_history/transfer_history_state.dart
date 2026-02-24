@@ -16,7 +16,7 @@ class TransferHistoryState with _$TransferHistoryState {
   const factory TransferHistoryState.loaded({
     required List<Transaction> transactions,
     required bool hasMore,
-    String? statusFilter,
+    TransactionStatus? statusFilter,
   }) = TransferHistoryLoaded;
 
   /// Erreur
