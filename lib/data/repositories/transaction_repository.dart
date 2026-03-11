@@ -109,7 +109,7 @@ class TransactionRepository {
     TransactionStatus? status,
   }) => _guard('getTransactions', () async {
     final response = await _apiClient.get(
-      '/transactions',
+      '/transactions/me',
       queryParameters: {
         'page': page,
         'limit': limit,

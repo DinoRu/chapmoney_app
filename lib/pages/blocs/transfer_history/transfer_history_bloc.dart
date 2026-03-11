@@ -152,7 +152,7 @@ class TransferHistoryBloc
           statusFilter: _currentStatusFilter,
         ),
       );
-    } on ApiException catch (e) {
+    } on ApiException {
       emit(currentState.copyWith(hasMore: false));
     } catch (e) {
       debugPrint('❌ Load more error: $e');
