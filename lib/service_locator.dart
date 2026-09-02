@@ -1,4 +1,6 @@
 import 'package:chapmoney/core/services/transaction_ws_services.dart';
+import 'package:chapmoney/data/repositories/referral_repository.dart';
+import 'package:chapmoney/pages/blocs/referral/referral_bloc.dart';
 import 'package:chapmoney/pages/blocs/transfer_preview/transfer_preview_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -93,6 +95,9 @@ class ServiceLocator {
       () => CountryRepository(apiClient: getIt<ApiClient>()),
     );
 
+    getIt.registerLazySingleton<ReferralRepository>(
+      () => ReferralRepository(apiClient: getIt<ApiClient>()),
+    );
     // getIt.registerLazySingleton<TransferRepository>(
     //   () => TransferRepository(apiClient: getIt<ApiClient>()),
     // );
@@ -134,7 +139,10 @@ class ServiceLocator {
 
     // AuthBloc (factory - nouvelle instance à chaque fois)
     getIt.registerFactory<AuthBloc>(
-      () => AuthBloc(authRepository: getIt<AuthRepository>()),
+      () => AuthBloc(
+        authRepository: getIt<AuthRepository>(),
+        preferences: getIt<TransferPreferencesService>(),
+      ),
     );
 
     // ThemeBloc (factory)
@@ -196,6 +204,10 @@ class ServiceLocator {
     );
 
     getIt.registerFactory(() => LocaleBloc(getIt<LocaleService>()));
+
+    getIt.registerFactory<ReferralBloc>(
+      () => ReferralBloc(referralRepository: getIt<ReferralRepository>()),
+    );
 
     // Ajoutez vos autres BLoCs ici...
 

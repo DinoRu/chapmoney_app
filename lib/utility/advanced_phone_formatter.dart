@@ -412,7 +412,7 @@ class PhoneNumberValidator {
 
       case 'US':
         // USA: area code ne doit pas commencer par 0 ou 1
-        if (digits.length >= 1 && RegExp(r'^[01]').hasMatch(digits)) {
+        if (digits.isNotEmpty && RegExp(r'^[01]').hasMatch(digits)) {
           return 'Le numéro ne peut pas commencer par 0 ou 1';
         }
         break;

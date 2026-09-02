@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/services/transaction_ws_services.dart';
 import '../../../data/models/models.dart';
 import '../../../data/repositories/auth_repository.dart';
+import '../../../data/services/transfer_pref_services.dart';
 import '../../../service_locator.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
@@ -10,10 +11,14 @@ import 'auth_state.dart';
 /// BLoC pour la gestion de l'authentification
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository _authRepository;
+  final TransferPreferencesService _preferences;
 
-  AuthBloc({required AuthRepository authRepository})
-    : _authRepository = authRepository,
-      super(const AuthState.initial()) {
+  AuthBloc({
+    required AuthRepository authRepository,
+    required TransferPreferencesService preferences,
+  }) : _authRepository = authRepository,
+       _preferences = preferences,
+       super(const AuthState.initial()) {
     on<AuthCheckRequested>(_onAuthCheckRequested);
     on<AuthLoginRequested>(_onAuthLoginRequested);
     on<AuthSignUpRequested>(_onAuthSignUpRequested);
@@ -132,6 +137,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       _disconnectWebSocket();
 
       await _authRepository.logout();
+      await _preferences
+          .clear(); // Optionnel: effacer les préférences de transfert
       emit(const AuthState.unauthenticated());
     } catch (e) {
       debugPrint('Logout error: $e');

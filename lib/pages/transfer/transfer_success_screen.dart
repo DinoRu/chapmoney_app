@@ -135,7 +135,7 @@ class _TransferSuccessView extends StatelessWidget {
             : Colors.blue.shade600,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),
@@ -164,7 +164,7 @@ class _TransferSuccessView extends StatelessWidget {
                         ? 'Dépêchez-vous'
                         : 'Temps restant pour déposer',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white.withValues(alpha: 0.9),
                       fontSize: 13.sp,
                       fontWeight: isUrgent
                           ? FontWeight.w600
@@ -178,7 +178,7 @@ class _TransferSuccessView extends StatelessWidget {
                     vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
+                    color: Colors.white.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Text(
@@ -197,13 +197,13 @@ class _TransferSuccessView extends StatelessWidget {
           LinearProgressIndicator(
             value: progress,
             minHeight: 3,
-            backgroundColor: Colors.white.withOpacity(0.2),
+            backgroundColor: Colors.white.withValues(alpha: 0.2),
             valueColor: AlwaysStoppedAnimation<Color>(
               isCritical
                   ? Colors.red.shade200
                   : isUrgent
                   ? Colors.orange.shade200
-                  : Colors.white.withOpacity(0.7),
+                  : Colors.white.withValues(alpha: 0.7),
             ),
           ),
         ],
@@ -231,7 +231,7 @@ class _TransferSuccessView extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(8.w),
                 decoration: BoxDecoration(
-                  color: Colors.orange.withOpacity(0.1),
+                  color: Colors.orange.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Icon(
@@ -357,7 +357,7 @@ class _TransferSuccessView extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(8.w),
                   decoration: BoxDecoration(
-                    color: Colors.blue.withOpacity(0.1),
+                    color: Colors.blue.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10.r),
                   ),
                   child: Icon(
@@ -655,7 +655,7 @@ class _TransferSuccessView extends StatelessWidget {
               width: 100.w,
               height: 100.h,
               decoration: BoxDecoration(
-                color: Colors.green.withOpacity(0.1),
+                color: Colors.green.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(Icons.check_circle, size: 60.w, color: Colors.green),
@@ -704,7 +704,7 @@ class _TransferSuccessView extends StatelessWidget {
               width: 100.w,
               height: 100.h,
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.1),
+                color: Colors.red.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(Icons.timer_off, size: 60.w, color: Colors.red),

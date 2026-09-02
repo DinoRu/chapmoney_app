@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'country_models.dart';
-import 'finance_models.dart';
 
 part 'transfer_models.freezed.dart';
 part 'transfer_models.g.dart';

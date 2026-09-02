@@ -1,5 +1,6 @@
 import 'package:chapmoney/core/theme/app_theme.dart';
 import 'package:chapmoney/pages/widgets/advanced_phone_field.dart';
+import 'package:chapmoney/pages/widgets/referral_discount_banner.dart';
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,7 +9,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../data/models/country_models.dart';
 
+import '../../data/models/referral_models.dart';
 import '../../data/models/transfer_preview_data.dart';
+import '../../data/repositories/referral_repository.dart';
+import '../../service_locator.dart';
 import '../blocs/transfer/transfer_bloc.dart';
 import 'transfer_preview_screen.dart';
 
@@ -31,11 +35,12 @@ class _TransferPageState extends State<TransferPage> {
   bool _isSendAmountEditing = false;
   bool _isReceiveAmountEditing = false;
 
+  ReferralReward? _availableReward;
+
   @override
   void initState() {
     super.initState();
     context.read<TransferBloc>().add(const TransferEvent.initialize());
-
     _sendAmountFocusNode.addListener(() {
       setState(() {
         _isSendAmountEditing = _sendAmountFocusNode.hasFocus;
@@ -47,6 +52,20 @@ class _TransferPageState extends State<TransferPage> {
         _isReceiveAmountEditing = _receiveAmountFocusNode.hasFocus;
       });
     });
+
+    // ✅ PARRAINAGE: charger le bonus disponible
+    _loadReferralReward();
+  }
+
+  Future<void> _loadReferralReward() async {
+    try {
+      final rewards = await getIt<ReferralRepository>().getMyRewards();
+      if (rewards.isNotEmpty && mounted) {
+        setState(() => _availableReward = rewards.first);
+      }
+    } catch (_) {
+      // Silencieux — pas de reward dispo, pas grave
+    }
   }
 
   @override
@@ -238,7 +257,7 @@ class _TransferPageState extends State<TransferPage> {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                 decoration: BoxDecoration(
-                  color: Colors.blue.withOpacity(0.1),
+                  color: Colors.blue.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Row(
@@ -400,33 +419,68 @@ class _TransferPageState extends State<TransferPage> {
   }
 
   Widget _buildFeesSection(Ready state) {
+    final currencySymbol = state.sendCountry.currency?.symbol ?? '';
+
+    // Calculer la réduction si un bonus est disponible
+    final hasDiscount = _availableReward != null && state.fees > 0;
+    final discountedFee = hasDiscount
+        ? (state.fees - _availableReward!.amount).clamp(0.0, double.infinity)
+        : state.fees;
+
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 16.w, horizontal: 10.w),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          // Row existante: "Inclure les frais" + Switch
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Inclure les frais',
-                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Inclure les frais',
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  if (state.fees > 0)
+                    Text(
+                      hasDiscount
+                          ? 'Frais: $currencySymbol${discountedFee.toStringAsFixed(2)} (au lieu de ${state.fees.toStringAsFixed(2)})'
+                          : 'Frais: $currencySymbol${state.fees.toStringAsFixed(2)}',
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: hasDiscount
+                            ? Colors.green[700]
+                            : Colors.grey[600],
+                        fontWeight: hasDiscount
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                      ),
+                    ),
+                ],
               ),
-              if (state.fees > 0)
-                Text(
-                  'Frais: ${state.sendCountry.currency?.symbol ?? ''}${state.fees.toStringAsFixed(2)}',
-                  style: TextStyle(fontSize: 12.sp, color: Colors.grey[600]),
-                ),
+              Switch(
+                value: state.includeFees,
+                onChanged: (_) {
+                  context.read<TransferBloc>().add(
+                    const TransferEvent.toggleIncludeFees(),
+                  );
+                },
+              ),
             ],
           ),
-          Switch(
-            value: state.includeFees,
-            onChanged: (_) {
-              context.read<TransferBloc>().add(
-                const TransferEvent.toggleIncludeFees(),
-              );
-            },
-          ),
+
+          // ✅ PARRAINAGE: Bannière de réduction
+          if (hasDiscount)
+            ReferralDiscountBanner(
+              reward: _availableReward!,
+              originalFee: state.fees,
+              discountedFee: discountedFee,
+            ),
         ],
       ),
     );
@@ -473,7 +527,7 @@ class _TransferPageState extends State<TransferPage> {
             child: Container(
               padding: EdgeInsets.all(5.w),
               decoration: BoxDecoration(
-                color: Colors.orange.withOpacity(0.1),
+                color: Colors.orange.withValues(alpha: 0.1),
                 border: Border.all(color: Colors.orange, width: 2),
                 borderRadius: BorderRadius.circular(12.r),
               ),
@@ -482,7 +536,7 @@ class _TransferPageState extends State<TransferPage> {
                   Container(
                     padding: EdgeInsets.all(10.w),
                     decoration: BoxDecoration(
-                      color: Colors.orange.withOpacity(0.2),
+                      color: Colors.orange.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Icon(
@@ -601,7 +655,7 @@ class _TransferPageState extends State<TransferPage> {
             child: Container(
               padding: EdgeInsets.all(5.w),
               decoration: BoxDecoration(
-                color: Colors.green.withOpacity(0.1),
+                color: Colors.green.withValues(alpha: 0.1),
                 border: Border.all(color: Colors.green, width: 2),
                 borderRadius: BorderRadius.circular(12.r),
               ),
@@ -610,7 +664,7 @@ class _TransferPageState extends State<TransferPage> {
                   Container(
                     padding: EdgeInsets.all(10.w),
                     decoration: BoxDecoration(
-                      color: Colors.green.withOpacity(0.2),
+                      color: Colors.green.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Icon(
@@ -742,7 +796,7 @@ class _TransferPageState extends State<TransferPage> {
                         height: 48.h,
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? Colors.blue.withOpacity(0.15)
+                              ? Colors.blue.withValues(alpha: 0.15)
                               : Colors.grey[100],
                           borderRadius: BorderRadius.circular(12.r),
                         ),
@@ -775,7 +829,7 @@ class _TransferPageState extends State<TransferPage> {
                           ? const Icon(Icons.check_circle, color: Colors.blue)
                           : null,
                       selected: isSelected,
-                      selectedTileColor: Colors.blue.withOpacity(0.05),
+                      selectedTileColor: Colors.blue.withValues(alpha: 0.05),
                       onTap: () {
                         onSelected(country);
                         Navigator.pop(context);
@@ -861,13 +915,13 @@ class _TransferPageState extends State<TransferPage> {
                         ),
                       ),
                       color: isSelected
-                          ? Colors.orange.withOpacity(0.05)
+                          ? Colors.orange.withValues(alpha: 0.05)
                           : null,
                       child: ListTile(
                         leading: Container(
                           padding: EdgeInsets.all(10.w),
                           decoration: BoxDecoration(
-                            color: Colors.orange.withOpacity(0.1),
+                            color: Colors.orange.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(10.r),
                           ),
                           child: Icon(
@@ -995,12 +1049,14 @@ class _TransferPageState extends State<TransferPage> {
                           width: isSelected ? 2 : 1,
                         ),
                       ),
-                      color: isSelected ? Colors.green.withOpacity(0.05) : null,
+                      color: isSelected
+                          ? Colors.green.withValues(alpha: 0.05)
+                          : null,
                       child: ListTile(
                         leading: Container(
                           padding: EdgeInsets.all(10.w),
                           decoration: BoxDecoration(
-                            color: Colors.green.withOpacity(0.1),
+                            color: Colors.green.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(10.r),
                           ),
                           child: Icon(

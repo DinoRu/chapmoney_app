@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// Classe contenant toutes les couleurs de l'application
 class AppColors {
@@ -54,15 +55,217 @@ class AppColors {
   static const Color overlayDark = Color(0x0affffff);
 }
 
+/// Helper pour créer un TextStyle Quicksand rapidement
+TextStyle _quicksand({
+  double fontSize = 14,
+  FontWeight fontWeight = FontWeight.w400,
+  Color? color,
+  double? letterSpacing,
+  double? height,
+}) {
+  return GoogleFonts.quicksand(
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    color: color,
+    letterSpacing: letterSpacing,
+    height: height,
+  );
+}
+
 /// Classe principale gérant les thèmes de l'application
 class AppTheme {
   AppTheme._();
+
+  /// TextTheme Quicksand pour le mode clair
+  static TextTheme get _lightTextTheme {
+    return TextTheme(
+      displayLarge: _quicksand(
+        fontSize: 57,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryLight,
+        letterSpacing: -0.25,
+      ),
+      displayMedium: _quicksand(
+        fontSize: 45,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryLight,
+      ),
+      displaySmall: _quicksand(
+        fontSize: 36,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryLight,
+      ),
+      headlineLarge: _quicksand(
+        fontSize: 32,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryLight,
+      ),
+      headlineMedium: _quicksand(
+        fontSize: 28,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryLight,
+      ),
+      headlineSmall: _quicksand(
+        fontSize: 24,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryLight,
+      ),
+      titleLarge: _quicksand(
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryLight,
+        letterSpacing: 0.15,
+      ),
+      titleMedium: _quicksand(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryLight,
+        letterSpacing: 0.15,
+      ),
+      titleSmall: _quicksand(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryLight,
+        letterSpacing: 0.1,
+      ),
+      bodyLarge: _quicksand(
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryLight,
+        letterSpacing: 0.5,
+      ),
+      bodyMedium: _quicksand(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryLight,
+        letterSpacing: 0.25,
+      ),
+      bodySmall: _quicksand(
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textSecondaryLight,
+        letterSpacing: 0.4,
+      ),
+      labelLarge: _quicksand(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryLight,
+        letterSpacing: 0.1,
+      ),
+      labelMedium: _quicksand(
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryLight,
+        letterSpacing: 0.5,
+      ),
+      labelSmall: _quicksand(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textSecondaryLight,
+        letterSpacing: 0.5,
+      ),
+    );
+  }
+
+  /// TextTheme Quicksand pour le mode sombre
+  static TextTheme get _darkTextTheme {
+    return TextTheme(
+      displayLarge: _quicksand(
+        fontSize: 57,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryDark,
+        letterSpacing: -0.25,
+      ),
+      displayMedium: _quicksand(
+        fontSize: 45,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryDark,
+      ),
+      displaySmall: _quicksand(
+        fontSize: 36,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryDark,
+      ),
+      headlineLarge: _quicksand(
+        fontSize: 32,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryDark,
+      ),
+      headlineMedium: _quicksand(
+        fontSize: 28,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryDark,
+      ),
+      headlineSmall: _quicksand(
+        fontSize: 24,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryDark,
+      ),
+      titleLarge: _quicksand(
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryDark,
+        letterSpacing: 0.15,
+      ),
+      titleMedium: _quicksand(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryDark,
+        letterSpacing: 0.15,
+      ),
+      titleSmall: _quicksand(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryDark,
+        letterSpacing: 0.1,
+      ),
+      bodyLarge: _quicksand(
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryDark,
+        letterSpacing: 0.5,
+      ),
+      bodyMedium: _quicksand(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimaryDark,
+        letterSpacing: 0.25,
+      ),
+      bodySmall: _quicksand(
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textSecondaryDark,
+        letterSpacing: 0.4,
+      ),
+      labelLarge: _quicksand(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryDark,
+        letterSpacing: 0.1,
+      ),
+      labelMedium: _quicksand(
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimaryDark,
+        letterSpacing: 0.5,
+      ),
+      labelSmall: _quicksand(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textSecondaryDark,
+        letterSpacing: 0.5,
+      ),
+    );
+  }
 
   /// Thème clair
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
+
+      // Police par défaut
+      fontFamily: GoogleFonts.quicksand().fontFamily,
 
       // Palette de couleurs
       colorScheme: ColorScheme.light(
@@ -91,7 +294,7 @@ class AppTheme {
         foregroundColor: AppColors.textPrimaryLight,
         surfaceTintColor: Colors.transparent,
         systemOverlayStyle: SystemUiOverlayStyle.dark,
-        titleTextStyle: const TextStyle(
+        titleTextStyle: _quicksand(
           color: AppColors.textPrimaryLight,
           fontSize: 20,
           fontWeight: FontWeight.w600,
@@ -106,7 +309,7 @@ class AppTheme {
       // Configuration des cards
       cardTheme: CardThemeData(
         elevation: 2,
-        shadowColor: Colors.black.withOpacity(0.1),
+        shadowColor: Colors.black.withValues(alpha: 0.1),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         color: AppColors.cardLight,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -118,10 +321,10 @@ class AppTheme {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           elevation: 2,
-          shadowColor: AppColors.primary.withOpacity(0.3),
+          shadowColor: AppColors.primary.withValues(alpha: 0.3),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
+          textStyle: _quicksand(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.5,
@@ -135,7 +338,7 @@ class AppTheme {
           foregroundColor: AppColors.primary,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
+          textStyle: _quicksand(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.5,
@@ -150,7 +353,7 @@ class AppTheme {
           side: const BorderSide(color: AppColors.primary, width: 1.5),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
+          textStyle: _quicksand(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.5,
@@ -194,15 +397,15 @@ class AppTheme {
           borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: AppColors.error, width: 2),
         ),
-        labelStyle: const TextStyle(
+        labelStyle: _quicksand(
           color: AppColors.textSecondaryLight,
           fontSize: 16,
         ),
-        hintStyle: TextStyle(
-          color: AppColors.textSecondaryLight.withOpacity(0.6),
+        hintStyle: _quicksand(
+          color: AppColors.textSecondaryLight.withValues(alpha: 0.6),
           fontSize: 16,
         ),
-        errorStyle: const TextStyle(color: AppColors.error, fontSize: 12),
+        errorStyle: _quicksand(color: AppColors.error, fontSize: 12),
       ),
 
       // Configuration des icônes
@@ -223,14 +426,11 @@ class AppTheme {
         backgroundColor: AppColors.backgroundLight,
         deleteIconColor: AppColors.textSecondaryLight,
         disabledColor: AppColors.textDisabledLight,
-        selectedColor: AppColors.primary.withOpacity(0.2),
-        secondarySelectedColor: AppColors.secondary.withOpacity(0.2),
+        selectedColor: AppColors.primary.withValues(alpha: 0.2),
+        secondarySelectedColor: AppColors.secondary.withValues(alpha: 0.2),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        labelStyle: const TextStyle(
-          color: AppColors.textPrimaryLight,
-          fontSize: 14,
-        ),
-        secondaryLabelStyle: const TextStyle(
+        labelStyle: _quicksand(color: AppColors.textPrimaryLight, fontSize: 14),
+        secondaryLabelStyle: _quicksand(
           color: AppColors.textSecondaryLight,
           fontSize: 14,
         ),
@@ -246,27 +446,27 @@ class AppTheme {
         backgroundColor: AppColors.surfaceLight,
         elevation: 8,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        titleTextStyle: const TextStyle(
+        titleTextStyle: _quicksand(
           color: AppColors.textPrimaryLight,
           fontSize: 20,
           fontWeight: FontWeight.w600,
         ),
-        contentTextStyle: const TextStyle(
+        contentTextStyle: _quicksand(
           color: AppColors.textSecondaryLight,
           fontSize: 16,
         ),
       ),
 
       // Configuration de la BottomNavigationBar
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: AppColors.surfaceLight,
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textSecondaryLight,
-        selectedLabelStyle: TextStyle(
+        selectedLabelStyle: _quicksand(
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
-        unselectedLabelStyle: TextStyle(
+        unselectedLabelStyle: _quicksand(
           fontSize: 12,
           fontWeight: FontWeight.w500,
         ),
@@ -277,7 +477,7 @@ class AppTheme {
       // Configuration de la NavigationBar (Material 3)
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.surfaceLight,
-        indicatorColor: AppColors.primary.withOpacity(0.2),
+        indicatorColor: AppColors.primary.withValues(alpha: 0.2),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return const IconThemeData(color: AppColors.primary);
@@ -286,13 +486,13 @@ class AppTheme {
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return const TextStyle(
+            return _quicksand(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: AppColors.primary,
             );
           }
-          return const TextStyle(
+          return _quicksand(
             fontSize: 12,
             fontWeight: FontWeight.w500,
             color: AppColors.textSecondaryLight,
@@ -305,7 +505,7 @@ class AppTheme {
       // Configuration des snackbars
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.textPrimaryLight,
-        contentTextStyle: const TextStyle(color: Colors.white),
+        contentTextStyle: _quicksand(color: Colors.white),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -320,7 +520,7 @@ class AppTheme {
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.primary.withOpacity(0.5);
+            return AppColors.primary.withValues(alpha: 0.5);
           }
           return AppColors.borderLight;
         }),
@@ -348,94 +548,8 @@ class AppTheme {
         }),
       ),
 
-      // Configuration de la typographie
-      textTheme: const TextTheme(
-        displayLarge: TextStyle(
-          fontSize: 57,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryLight,
-          letterSpacing: -0.25,
-        ),
-        displayMedium: TextStyle(
-          fontSize: 45,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryLight,
-        ),
-        displaySmall: TextStyle(
-          fontSize: 36,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryLight,
-        ),
-        headlineLarge: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryLight,
-        ),
-        headlineMedium: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryLight,
-        ),
-        headlineSmall: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryLight,
-        ),
-        titleLarge: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryLight,
-          letterSpacing: 0.15,
-        ),
-        titleMedium: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryLight,
-          letterSpacing: 0.15,
-        ),
-        titleSmall: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryLight,
-          letterSpacing: 0.1,
-        ),
-        bodyLarge: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryLight,
-          letterSpacing: 0.5,
-        ),
-        bodyMedium: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryLight,
-          letterSpacing: 0.25,
-        ),
-        bodySmall: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textSecondaryLight,
-          letterSpacing: 0.4,
-        ),
-        labelLarge: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryLight,
-          letterSpacing: 0.1,
-        ),
-        labelMedium: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryLight,
-          letterSpacing: 0.5,
-        ),
-        labelSmall: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textSecondaryLight,
-          letterSpacing: 0.5,
-        ),
-      ),
+      // Typographie Quicksand
+      textTheme: _lightTextTheme,
 
       // Configuration des ListTile
       listTileTheme: const ListTileThemeData(
@@ -452,12 +566,12 @@ class AppTheme {
       ),
 
       // Configuration des TabBar
-      tabBarTheme: const TabBarThemeData(
+      tabBarTheme: TabBarThemeData(
         labelColor: AppColors.primary,
         unselectedLabelColor: AppColors.textSecondaryLight,
         indicatorColor: AppColors.primary,
-        labelStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-        unselectedLabelStyle: TextStyle(
+        labelStyle: _quicksand(fontSize: 14, fontWeight: FontWeight.w600),
+        unselectedLabelStyle: _quicksand(
           fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
@@ -466,10 +580,10 @@ class AppTheme {
       // Configuration des Tooltips
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
-          color: AppColors.textPrimaryLight.withOpacity(0.9),
+          color: AppColors.textPrimaryLight.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(4),
         ),
-        textStyle: const TextStyle(color: Colors.white, fontSize: 12),
+        textStyle: _quicksand(color: Colors.white, fontSize: 12),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         waitDuration: const Duration(milliseconds: 500),
       ),
@@ -481,6 +595,9 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
+
+      // Police par défaut
+      fontFamily: GoogleFonts.quicksand().fontFamily,
 
       // Palette de couleurs
       colorScheme: ColorScheme.dark(
@@ -509,7 +626,7 @@ class AppTheme {
         foregroundColor: AppColors.textPrimaryDark,
         surfaceTintColor: Colors.transparent,
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        titleTextStyle: const TextStyle(
+        titleTextStyle: _quicksand(
           color: AppColors.textPrimaryDark,
           fontSize: 20,
           fontWeight: FontWeight.w600,
@@ -524,7 +641,7 @@ class AppTheme {
       // Configuration des cards
       cardTheme: CardThemeData(
         elevation: 2,
-        shadowColor: Colors.black.withOpacity(0.3),
+        shadowColor: Colors.black.withValues(alpha: 0.3),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         color: AppColors.cardDark,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -536,10 +653,10 @@ class AppTheme {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           elevation: 2,
-          shadowColor: AppColors.primary.withOpacity(0.3),
+          shadowColor: AppColors.primary.withValues(alpha: 0.3),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
+          textStyle: _quicksand(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.5,
@@ -553,7 +670,7 @@ class AppTheme {
           foregroundColor: AppColors.primary,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
+          textStyle: _quicksand(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.5,
@@ -568,7 +685,7 @@ class AppTheme {
           side: const BorderSide(color: AppColors.primary, width: 1.5),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
+          textStyle: _quicksand(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.5,
@@ -612,15 +729,15 @@ class AppTheme {
           borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: AppColors.error, width: 2),
         ),
-        labelStyle: const TextStyle(
+        labelStyle: _quicksand(
           color: AppColors.textSecondaryDark,
           fontSize: 16,
         ),
-        hintStyle: TextStyle(
-          color: AppColors.textSecondaryDark.withOpacity(0.6),
+        hintStyle: _quicksand(
+          color: AppColors.textSecondaryDark.withValues(alpha: 0.6),
           fontSize: 16,
         ),
-        errorStyle: const TextStyle(color: AppColors.error, fontSize: 12),
+        errorStyle: _quicksand(color: AppColors.error, fontSize: 12),
       ),
 
       // Configuration des icônes
@@ -641,14 +758,11 @@ class AppTheme {
         backgroundColor: AppColors.backgroundDark,
         deleteIconColor: AppColors.textSecondaryDark,
         disabledColor: AppColors.textDisabledDark,
-        selectedColor: AppColors.primary.withOpacity(0.3),
-        secondarySelectedColor: AppColors.secondary.withOpacity(0.3),
+        selectedColor: AppColors.primary.withValues(alpha: 0.3),
+        secondarySelectedColor: AppColors.secondary.withValues(alpha: 0.3),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        labelStyle: const TextStyle(
-          color: AppColors.textPrimaryDark,
-          fontSize: 14,
-        ),
-        secondaryLabelStyle: const TextStyle(
+        labelStyle: _quicksand(color: AppColors.textPrimaryDark, fontSize: 14),
+        secondaryLabelStyle: _quicksand(
           color: AppColors.textSecondaryDark,
           fontSize: 14,
         ),
@@ -664,27 +778,27 @@ class AppTheme {
         backgroundColor: AppColors.surfaceDark,
         elevation: 8,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        titleTextStyle: const TextStyle(
+        titleTextStyle: _quicksand(
           color: AppColors.textPrimaryDark,
           fontSize: 20,
           fontWeight: FontWeight.w600,
         ),
-        contentTextStyle: const TextStyle(
+        contentTextStyle: _quicksand(
           color: AppColors.textSecondaryDark,
           fontSize: 16,
         ),
       ),
 
       // Configuration de la BottomNavigationBar
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: AppColors.surfaceDark,
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textSecondaryDark,
-        selectedLabelStyle: TextStyle(
+        selectedLabelStyle: _quicksand(
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
-        unselectedLabelStyle: TextStyle(
+        unselectedLabelStyle: _quicksand(
           fontSize: 12,
           fontWeight: FontWeight.w500,
         ),
@@ -695,7 +809,7 @@ class AppTheme {
       // Configuration de la NavigationBar (Material 3)
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.surfaceDark,
-        indicatorColor: AppColors.primary.withOpacity(0.3),
+        indicatorColor: AppColors.primary.withValues(alpha: 0.3),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return const IconThemeData(color: AppColors.primary);
@@ -704,13 +818,13 @@ class AppTheme {
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return const TextStyle(
+            return _quicksand(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: AppColors.primary,
             );
           }
-          return const TextStyle(
+          return _quicksand(
             fontSize: 12,
             fontWeight: FontWeight.w500,
             color: AppColors.textSecondaryDark,
@@ -723,7 +837,7 @@ class AppTheme {
       // Configuration des snackbars
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.textPrimaryDark,
-        contentTextStyle: const TextStyle(color: AppColors.backgroundDark),
+        contentTextStyle: _quicksand(color: AppColors.backgroundDark),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -738,7 +852,7 @@ class AppTheme {
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.primary.withOpacity(0.5);
+            return AppColors.primary.withValues(alpha: 0.5);
           }
           return AppColors.borderDark;
         }),
@@ -766,94 +880,8 @@ class AppTheme {
         }),
       ),
 
-      // Configuration de la typographie
-      textTheme: const TextTheme(
-        displayLarge: TextStyle(
-          fontSize: 57,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryDark,
-          letterSpacing: -0.25,
-        ),
-        displayMedium: TextStyle(
-          fontSize: 45,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryDark,
-        ),
-        displaySmall: TextStyle(
-          fontSize: 36,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryDark,
-        ),
-        headlineLarge: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryDark,
-        ),
-        headlineMedium: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryDark,
-        ),
-        headlineSmall: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryDark,
-        ),
-        titleLarge: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryDark,
-          letterSpacing: 0.15,
-        ),
-        titleMedium: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryDark,
-          letterSpacing: 0.15,
-        ),
-        titleSmall: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryDark,
-          letterSpacing: 0.1,
-        ),
-        bodyLarge: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryDark,
-          letterSpacing: 0.5,
-        ),
-        bodyMedium: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimaryDark,
-          letterSpacing: 0.25,
-        ),
-        bodySmall: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textSecondaryDark,
-          letterSpacing: 0.4,
-        ),
-        labelLarge: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryDark,
-          letterSpacing: 0.1,
-        ),
-        labelMedium: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimaryDark,
-          letterSpacing: 0.5,
-        ),
-        labelSmall: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textSecondaryDark,
-          letterSpacing: 0.5,
-        ),
-      ),
+      // Typographie Quicksand
+      textTheme: _darkTextTheme,
 
       // Configuration des ListTile
       listTileTheme: const ListTileThemeData(
@@ -870,12 +898,12 @@ class AppTheme {
       ),
 
       // Configuration des TabBar
-      tabBarTheme: const TabBarThemeData(
+      tabBarTheme: TabBarThemeData(
         labelColor: AppColors.primary,
         unselectedLabelColor: AppColors.textSecondaryDark,
         indicatorColor: AppColors.primary,
-        labelStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-        unselectedLabelStyle: TextStyle(
+        labelStyle: _quicksand(fontSize: 14, fontWeight: FontWeight.w600),
+        unselectedLabelStyle: _quicksand(
           fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
@@ -884,13 +912,10 @@ class AppTheme {
       // Configuration des Tooltips
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
-          color: AppColors.textPrimaryDark.withOpacity(0.9),
+          color: AppColors.textPrimaryDark.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(4),
         ),
-        textStyle: const TextStyle(
-          color: AppColors.backgroundDark,
-          fontSize: 12,
-        ),
+        textStyle: _quicksand(color: AppColors.backgroundDark, fontSize: 12),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         waitDuration: const Duration(milliseconds: 500),
       ),

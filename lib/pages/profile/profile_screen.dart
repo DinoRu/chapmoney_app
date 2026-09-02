@@ -1,4 +1,5 @@
 import 'package:chapmoney/pages/profile/security_screen.dart';
+import 'package:chapmoney/pages/referral/referral_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,7 +24,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.primary.withOpacity(0.1),
+        backgroundColor: AppColors.primary.withValues(alpha: 0.1),
         title: const Text('Profil'),
         centerTitle: true,
         elevation: 0,
@@ -39,7 +40,7 @@ class ProfileScreen extends StatelessWidget {
                     width: double.infinity,
                     padding: EdgeInsets.all(32.w),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.1),
+                      color: AppColors.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.only(
                         bottomLeft: Radius.circular(25.r),
                         bottomRight: Radius.circular(25.r),
@@ -172,6 +173,23 @@ class ProfileScreen extends StatelessWidget {
                           },
                         ),
 
+                        // ═══════════════════════════════════════
+                        // ✅ PARRAINAGE — Menu item
+                        // ═══════════════════════════════════════
+                        _buildMenuItem(
+                          context: context,
+                          icon: Icons.card_giftcard,
+                          title: 'Parrainage',
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ReferralPage(),
+                              ),
+                            );
+                          },
+                        ),
+
                         // ⭐ NOUVEAU: Paramètres (Thème + Langue)
                         _buildMenuItem(
                           context: context,
@@ -283,7 +301,7 @@ class ProfileScreen extends StatelessWidget {
         leading: Container(
           padding: EdgeInsets.all(8.w),
           decoration: BoxDecoration(
-            color: AppColors.primary.withOpacity(0.1),
+            color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8.r),
           ),
           child: Icon(icon, color: AppColors.primary, size: 24.w),

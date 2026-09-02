@@ -45,69 +45,55 @@ extension ConversionStateExtension on ConversionState {
   bool get isReady => this is ConversionLoaded || this is ConversionConverted;
 
   List<Currency>? get currencies => maybeWhen(
-    loaded: (currencies, _, __, ___, ____, _____, ______, _______, ________) =>
-        currencies,
-    converted: (currencies, _, __, ___, ____, _____, ______, _______) =>
-        currencies,
+    loaded: (currencies, _, _, _, _, _, _, _, _) => currencies,
+    converted: (currencies, _, _, _, _, _, _, _) => currencies,
     orElse: () => null,
   );
 
   Currency? get fromCurrency => maybeWhen(
-    loaded:
-        (_, fromCurrency, __, ___, ____, _____, ______, _______, ________) =>
-            fromCurrency,
-    converted: (_, fromCurrency, __, ___, ____, _____, ______, _______) =>
-        fromCurrency,
+    loaded: (_, fromCurrency, _, _, _, _, _, _, _) => fromCurrency,
+    converted: (_, fromCurrency, _, _, _, _, _, _) => fromCurrency,
     orElse: () => null,
   );
 
   Currency? get toCurrency => maybeWhen(
-    loaded: (_, __, toCurrency, ___, ____, _____, ______, _______, ________) =>
-        toCurrency,
-    converted: (_, __, toCurrency, ___, ____, _____, ______, _______) =>
-        toCurrency,
+    loaded: (_, _, toCurrency, _, _, _, _, _, _) => toCurrency,
+    converted: (_, _, toCurrency, _, _, _, _, _) => toCurrency,
     orElse: () => null,
   );
 
   double? get sendAmount => maybeWhen(
-    loaded: (_, __, ___, sendAmount, ____, _____, ______, _______, ________) =>
-        sendAmount,
-    converted: (_, __, ___, sendAmount, ____, _____, ______, _______) =>
-        sendAmount,
+    loaded: (_, _, _, sendAmount, _, _, _, _, _) => sendAmount,
+    converted: (_, _, _, sendAmount, _, _, _, _) => sendAmount,
     orElse: () => null,
   );
 
   double? get receiveAmount => maybeWhen(
-    loaded:
-        (_, __, ___, ____, receiveAmount, _____, ______, _______, ________) =>
-            receiveAmount,
-    converted: (_, __, ___, ____, receiveAmount, _____, ______, _______) =>
-        receiveAmount,
+    loaded: (_, _, _, _, receiveAmount, _, _, _, _) => receiveAmount,
+    converted: (_, _, _, _, receiveAmount, _, _, _) => receiveAmount,
     orElse: () => null,
   );
 
   ConversionMode? get mode => maybeWhen(
-    loaded: (_, __, ___, ____, _____, mode, ______, _______, ________) => mode,
-    converted: (_, __, ___, ____, _____, ______, mode, _______) => mode,
+    loaded: (_, _, _, _, _, mode, _, _, _) => mode,
+    converted: (_, _, _, _, _, _, mode, _) => mode,
     orElse: () => null,
   );
 
   ConversionResponse? get result => maybeWhen(
-    loaded: (_, __, ___, ____, _____, ______, result, _______, ________) =>
-        result,
-    converted: (_, __, ___, ____, _____, result, ______, _______) => result,
+    loaded: (_, _, _, _, _, _, result, _, _) => result,
+    converted: (_, _, _, _, _, result, _, _) => result,
     orElse: () => null,
   );
 
   double? get currentRate => maybeWhen(
-    loaded: (_, __, ___, ____, _____, ______, _______, rate, ________) => rate,
-    converted: (_, __, ___, ____, _____, ______, _______, rate) => rate,
+    loaded: (_, _, _, _, _, _, _, rate, _) => rate,
+    converted: (_, _, _, _, _, _, _, rate) => rate,
     orElse: () => null,
   );
 
   String? get errorMessage => maybeWhen(
-    loaded: (_, __, ___, ____, _____, ______, _______, ________, error) =>
-        error,
+    loaded: (_, _, _, _, _, _, _, _, error) => error,
     error: (message) => message,
     orElse: () => null,
   );

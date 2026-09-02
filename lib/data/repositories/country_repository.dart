@@ -112,21 +112,6 @@ class CountryRepository {
     }
   }
 
-  /// Get simple list of countries (no relations)
-  /// Corresponds to: GET /countries/simple/list
-  //   Future<List<CountrySimple>> getCountriesSimple() async {
-  //     try {
-  //       final response = await _apiClient.get('/country/simple/list');
-
-  //       final data = response.data as List;
-  //       return data
-  //           .map((json) => CountrySimple.fromJson(json as Map<String, dynamic>))
-  //           .toList();
-  //     } catch (e) {
-  //       throw Exception('Erreur lors du chargement de la liste simple: $e');
-  //     }
-  //   }
-
   /// Get countries count
   /// Corresponds to: GET /countries/count
   Future<int> getCountriesCount({String? currencyId}) async {

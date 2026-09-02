@@ -45,6 +45,7 @@ _$UserCreateImpl _$$UserCreateImplFromJson(Map<String, dynamic> json) =>
       password: json['password'] as String,
       country: json['country'] as String?,
       profilePictureUrl: json['profile_picture_url'] as String?,
+      referralCode: json['referral_code'] as String?,
       role:
           $enumDecodeNullable(_$UserRoleEnumMap, json['role']) ?? UserRole.user,
     );
@@ -57,6 +58,7 @@ Map<String, dynamic> _$$UserCreateImplToJson(_$UserCreateImpl instance) =>
       'password': instance.password,
       'country': instance.country,
       'profile_picture_url': instance.profilePictureUrl,
+      'referral_code': instance.referralCode,
       'role': _$UserRoleEnumMap[instance.role]!,
     };
 
@@ -81,6 +83,7 @@ _$UserWithTokenImpl _$$UserWithTokenImplFromJson(Map<String, dynamic> json) =>
       country: json['country'] as String?,
       profilePictureUrl: json['profile_picture_url'] as String?,
       role: $enumDecode(_$UserRoleEnumMap, json['role']),
+      referralCode: json['referral_code'] as String?,
       createdAt: DateTime.parse(json['created_at'] as String),
       updatedAt: DateTime.parse(json['updated_at'] as String),
       accessToken: json['access_token'] as String,
@@ -97,6 +100,7 @@ Map<String, dynamic> _$$UserWithTokenImplToJson(_$UserWithTokenImpl instance) =>
       'country': instance.country,
       'profile_picture_url': instance.profilePictureUrl,
       'role': _$UserRoleEnumMap[instance.role]!,
+      'referral_code': instance.referralCode,
       'created_at': instance.createdAt.toIso8601String(),
       'updated_at': instance.updatedAt.toIso8601String(),
       'access_token': instance.accessToken,

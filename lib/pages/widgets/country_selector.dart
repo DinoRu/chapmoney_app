@@ -164,7 +164,7 @@ class CountryListTile extends StatelessWidget {
         height: 48.h,
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.primary.withOpacity(0.15)
+              ? AppColors.primary.withValues(alpha: 0.15)
               : Colors.grey[100],
           borderRadius: BorderRadius.circular(12.r),
         ),
@@ -221,7 +221,7 @@ class CountryListTile extends StatelessWidget {
           ? Icon(Icons.check_circle, color: AppColors.primary, size: 24.w)
           : Icon(Icons.arrow_forward_ios, size: 16.w, color: Colors.grey[400]),
       selected: isSelected,
-      selectedTileColor: AppColors.primary.withOpacity(0.05),
+      selectedTileColor: AppColors.primary.withValues(alpha: 0.05),
       onTap: onTap,
     );
   }

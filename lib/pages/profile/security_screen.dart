@@ -20,7 +20,7 @@ class SecurityPage extends StatelessWidget {
 }
 
 class _SecurityView extends StatefulWidget {
-  const _SecurityView({super.key});
+  const _SecurityView();
 
   @override
   State<_SecurityView> createState() => _SecurityViewState();

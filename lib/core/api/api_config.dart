@@ -9,7 +9,7 @@ class ApiConfig {
   /// URL de base de l'API
   /// TODO: Remplacez par votre URL de production
   static const String baseUrl = kDebugMode
-      ? 'http://localhost:8000/api/v1' // Dev
+      ? 'http://localhost:8000/api/v1' // Dev http://10.0.2.2:8000/api/v1
       : 'https://your-api.com/api/v1'; // Prod
 
   // ========== TIMEOUTS ==========

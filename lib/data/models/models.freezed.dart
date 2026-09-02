@@ -372,6 +372,8 @@ mixin _$UserCreate {
   String? get country => throw _privateConstructorUsedError;
   @JsonKey(name: 'profile_picture_url')
   String? get profilePictureUrl => throw _privateConstructorUsedError;
+  @JsonKey(name: 'referral_code')
+  String? get referralCode => throw _privateConstructorUsedError;
   UserRole get role => throw _privateConstructorUsedError;
 
   /// Serializes this UserCreate to a JSON map.
@@ -398,6 +400,7 @@ abstract class $UserCreateCopyWith<$Res> {
     String password,
     String? country,
     @JsonKey(name: 'profile_picture_url') String? profilePictureUrl,
+    @JsonKey(name: 'referral_code') String? referralCode,
     UserRole role,
   });
 }
@@ -423,6 +426,7 @@ class _$UserCreateCopyWithImpl<$Res, $Val extends UserCreate>
     Object? password = null,
     Object? country = freezed,
     Object? profilePictureUrl = freezed,
+    Object? referralCode = freezed,
     Object? role = null,
   }) {
     return _then(
@@ -451,6 +455,10 @@ class _$UserCreateCopyWithImpl<$Res, $Val extends UserCreate>
                 ? _value.profilePictureUrl
                 : profilePictureUrl // ignore: cast_nullable_to_non_nullable
                       as String?,
+            referralCode: freezed == referralCode
+                ? _value.referralCode
+                : referralCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
             role: null == role
                 ? _value.role
                 : role // ignore: cast_nullable_to_non_nullable
@@ -477,6 +485,7 @@ abstract class _$$UserCreateImplCopyWith<$Res>
     String password,
     String? country,
     @JsonKey(name: 'profile_picture_url') String? profilePictureUrl,
+    @JsonKey(name: 'referral_code') String? referralCode,
     UserRole role,
   });
 }
@@ -501,6 +510,7 @@ class __$$UserCreateImplCopyWithImpl<$Res>
     Object? password = null,
     Object? country = freezed,
     Object? profilePictureUrl = freezed,
+    Object? referralCode = freezed,
     Object? role = null,
   }) {
     return _then(
@@ -529,6 +539,10 @@ class __$$UserCreateImplCopyWithImpl<$Res>
             ? _value.profilePictureUrl
             : profilePictureUrl // ignore: cast_nullable_to_non_nullable
                   as String?,
+        referralCode: freezed == referralCode
+            ? _value.referralCode
+            : referralCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
         role: null == role
             ? _value.role
             : role // ignore: cast_nullable_to_non_nullable
@@ -548,6 +562,7 @@ class _$UserCreateImpl implements _UserCreate {
     required this.password,
     this.country,
     @JsonKey(name: 'profile_picture_url') this.profilePictureUrl,
+    @JsonKey(name: 'referral_code') this.referralCode,
     this.role = UserRole.user,
   });
 
@@ -569,12 +584,15 @@ class _$UserCreateImpl implements _UserCreate {
   @JsonKey(name: 'profile_picture_url')
   final String? profilePictureUrl;
   @override
+  @JsonKey(name: 'referral_code')
+  final String? referralCode;
+  @override
   @JsonKey()
   final UserRole role;
 
   @override
   String toString() {
-    return 'UserCreate(fullName: $fullName, phone: $phone, email: $email, password: $password, country: $country, profilePictureUrl: $profilePictureUrl, role: $role)';
+    return 'UserCreate(fullName: $fullName, phone: $phone, email: $email, password: $password, country: $country, profilePictureUrl: $profilePictureUrl, referralCode: $referralCode, role: $role)';
   }
 
   @override
@@ -591,6 +609,8 @@ class _$UserCreateImpl implements _UserCreate {
             (identical(other.country, country) || other.country == country) &&
             (identical(other.profilePictureUrl, profilePictureUrl) ||
                 other.profilePictureUrl == profilePictureUrl) &&
+            (identical(other.referralCode, referralCode) ||
+                other.referralCode == referralCode) &&
             (identical(other.role, role) || other.role == role));
   }
 
@@ -604,6 +624,7 @@ class _$UserCreateImpl implements _UserCreate {
     password,
     country,
     profilePictureUrl,
+    referralCode,
     role,
   );
 
@@ -629,6 +650,7 @@ abstract class _UserCreate implements UserCreate {
     required final String password,
     final String? country,
     @JsonKey(name: 'profile_picture_url') final String? profilePictureUrl,
+    @JsonKey(name: 'referral_code') final String? referralCode,
     final UserRole role,
   }) = _$UserCreateImpl;
 
@@ -649,6 +671,9 @@ abstract class _UserCreate implements UserCreate {
   @override
   @JsonKey(name: 'profile_picture_url')
   String? get profilePictureUrl;
+  @override
+  @JsonKey(name: 'referral_code')
+  String? get referralCode;
   @override
   UserRole get role;
 
@@ -843,6 +868,8 @@ mixin _$UserWithToken {
   @JsonKey(name: 'profile_picture_url')
   String? get profilePictureUrl => throw _privateConstructorUsedError;
   UserRole get role => throw _privateConstructorUsedError;
+  @JsonKey(name: 'referral_code')
+  String? get referralCode => throw _privateConstructorUsedError;
   @JsonKey(name: 'created_at')
   DateTime get createdAt => throw _privateConstructorUsedError;
   @JsonKey(name: 'updated_at')
@@ -879,6 +906,7 @@ abstract class $UserWithTokenCopyWith<$Res> {
     String? country,
     @JsonKey(name: 'profile_picture_url') String? profilePictureUrl,
     UserRole role,
+    @JsonKey(name: 'referral_code') String? referralCode,
     @JsonKey(name: 'created_at') DateTime createdAt,
     @JsonKey(name: 'updated_at') DateTime updatedAt,
     @JsonKey(name: 'access_token') String accessToken,
@@ -909,6 +937,7 @@ class _$UserWithTokenCopyWithImpl<$Res, $Val extends UserWithToken>
     Object? country = freezed,
     Object? profilePictureUrl = freezed,
     Object? role = null,
+    Object? referralCode = freezed,
     Object? createdAt = null,
     Object? updatedAt = null,
     Object? accessToken = null,
@@ -945,6 +974,10 @@ class _$UserWithTokenCopyWithImpl<$Res, $Val extends UserWithToken>
                 ? _value.role
                 : role // ignore: cast_nullable_to_non_nullable
                       as UserRole,
+            referralCode: freezed == referralCode
+                ? _value.referralCode
+                : referralCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
             createdAt: null == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -988,6 +1021,7 @@ abstract class _$$UserWithTokenImplCopyWith<$Res>
     String? country,
     @JsonKey(name: 'profile_picture_url') String? profilePictureUrl,
     UserRole role,
+    @JsonKey(name: 'referral_code') String? referralCode,
     @JsonKey(name: 'created_at') DateTime createdAt,
     @JsonKey(name: 'updated_at') DateTime updatedAt,
     @JsonKey(name: 'access_token') String accessToken,
@@ -1017,6 +1051,7 @@ class __$$UserWithTokenImplCopyWithImpl<$Res>
     Object? country = freezed,
     Object? profilePictureUrl = freezed,
     Object? role = null,
+    Object? referralCode = freezed,
     Object? createdAt = null,
     Object? updatedAt = null,
     Object? accessToken = null,
@@ -1053,6 +1088,10 @@ class __$$UserWithTokenImplCopyWithImpl<$Res>
             ? _value.role
             : role // ignore: cast_nullable_to_non_nullable
                   as UserRole,
+        referralCode: freezed == referralCode
+            ? _value.referralCode
+            : referralCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
         createdAt: null == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -1089,6 +1128,7 @@ class _$UserWithTokenImpl extends _UserWithToken {
     this.country,
     @JsonKey(name: 'profile_picture_url') this.profilePictureUrl,
     required this.role,
+    @JsonKey(name: 'referral_code') this.referralCode,
     @JsonKey(name: 'created_at') required this.createdAt,
     @JsonKey(name: 'updated_at') required this.updatedAt,
     @JsonKey(name: 'access_token') required this.accessToken,
@@ -1116,6 +1156,9 @@ class _$UserWithTokenImpl extends _UserWithToken {
   @override
   final UserRole role;
   @override
+  @JsonKey(name: 'referral_code')
+  final String? referralCode;
+  @override
   @JsonKey(name: 'created_at')
   final DateTime createdAt;
   @override
@@ -1133,7 +1176,7 @@ class _$UserWithTokenImpl extends _UserWithToken {
 
   @override
   String toString() {
-    return 'UserWithToken(id: $id, fullName: $fullName, phone: $phone, email: $email, country: $country, profilePictureUrl: $profilePictureUrl, role: $role, createdAt: $createdAt, updatedAt: $updatedAt, accessToken: $accessToken, refreshToken: $refreshToken, tokenType: $tokenType)';
+    return 'UserWithToken(id: $id, fullName: $fullName, phone: $phone, email: $email, country: $country, profilePictureUrl: $profilePictureUrl, role: $role, referralCode: $referralCode, createdAt: $createdAt, updatedAt: $updatedAt, accessToken: $accessToken, refreshToken: $refreshToken, tokenType: $tokenType)';
   }
 
   @override
@@ -1150,6 +1193,8 @@ class _$UserWithTokenImpl extends _UserWithToken {
             (identical(other.profilePictureUrl, profilePictureUrl) ||
                 other.profilePictureUrl == profilePictureUrl) &&
             (identical(other.role, role) || other.role == role) &&
+            (identical(other.referralCode, referralCode) ||
+                other.referralCode == referralCode) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -1173,6 +1218,7 @@ class _$UserWithTokenImpl extends _UserWithToken {
     country,
     profilePictureUrl,
     role,
+    referralCode,
     createdAt,
     updatedAt,
     accessToken,
@@ -1203,6 +1249,7 @@ abstract class _UserWithToken extends UserWithToken {
     final String? country,
     @JsonKey(name: 'profile_picture_url') final String? profilePictureUrl,
     required final UserRole role,
+    @JsonKey(name: 'referral_code') final String? referralCode,
     @JsonKey(name: 'created_at') required final DateTime createdAt,
     @JsonKey(name: 'updated_at') required final DateTime updatedAt,
     @JsonKey(name: 'access_token') required final String accessToken,
@@ -1230,6 +1277,9 @@ abstract class _UserWithToken extends UserWithToken {
   String? get profilePictureUrl;
   @override
   UserRole get role;
+  @override
+  @JsonKey(name: 'referral_code')
+  String? get referralCode;
   @override
   @JsonKey(name: 'created_at')
   DateTime get createdAt;

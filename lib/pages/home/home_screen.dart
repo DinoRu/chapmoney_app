@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:chapmoney/pages/referral/referral_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,7 +12,9 @@ import '../../data/models/finance_models.dart';
 import '../../data/repositories/transaction_repository.dart';
 import '../../service_locator.dart';
 import '../blocs/conversion/conversion_bloc.dart';
+import '../blocs/referral/referral_bloc.dart';
 import '../transfer/transfer_details_page.dart';
+import '../widgets/referral_home_card.dart';
 
 class HomeScreen extends StatelessWidget {
   final VoidCallback onProfileTap;
@@ -24,9 +27,19 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          getIt<ConversionBloc>()..add(const ConversionEvent.loadCurrencies()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              getIt<ConversionBloc>()
+                ..add(const ConversionEvent.loadCurrencies()),
+        ),
+        // ✅ PARRAINAGE: charger le code + stats
+        BlocProvider(
+          create: (context) =>
+              getIt<ReferralBloc>()..add(const ReferralEvent.load()),
+        ),
+      ],
       child: HomeView(onProfileTap: onProfileTap, onHistoryTap: onHistoryTap),
     );
   }
@@ -47,7 +60,7 @@ class HomeView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.primary.withOpacity(0.1),
+        backgroundColor: AppColors.primary.withValues(alpha: 0.1),
         title: Row(
           children: [
             Image.asset(
@@ -76,7 +89,7 @@ class HomeView extends StatelessWidget {
             // Section de conversion
             Container(
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(25.r),
                   bottomRight: Radius.circular(25.r),
@@ -87,6 +100,22 @@ class HomeView extends StatelessWidget {
             ),
 
             SizedBox(height: 16.h),
+
+            // ═══════════════════════════════════════
+            // ✅ PARRAINAGE — Carte d'invitation
+            // ═══════════════════════════════════════
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: ReferralHomeCard(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const ReferralPage()),
+                  );
+                },
+              ),
+            ),
+
             SizedBox(height: 10.h),
 
             // ✅ Transactions récentes (depuis l'API)
@@ -275,7 +304,7 @@ class _ConversionSectionState extends State<ConversionSection> {
                           vertical: 6.h,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.1),
+                          color: AppColors.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(20.r),
                         ),
                         child: Text(
@@ -361,7 +390,7 @@ class _ConversionSectionState extends State<ConversionSection> {
                       width: 1.5,
                       height: 50.h,
                       color: state.hasResult
-                          ? Colors.green.withOpacity(0.3)
+                          ? Colors.green.withValues(alpha: 0.3)
                           : Colors.grey[300],
                     ),
                     Expanded(
@@ -589,7 +618,7 @@ class _CurrencyPickerSheetState extends State<CurrencyPickerSheet> {
                       height: 50.h,
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppColors.primary.withOpacity(0.1)
+                            ? AppColors.primary.withValues(alpha: 0.1)
                             : isDark
                             ? AppColors.cardDark
                             : AppColors.cardLight,
@@ -627,7 +656,9 @@ class _CurrencyPickerSheetState extends State<CurrencyPickerSheet> {
                           )
                         : null,
                     selected: isSelected,
-                    selectedTileColor: AppColors.primary.withOpacity(0.05),
+                    selectedTileColor: AppColors.primary.withValues(
+                      alpha: 0.05,
+                    ),
                     onTap: () {
                       widget.onSelect(currency);
                       Navigator.pop(context);
@@ -876,7 +907,7 @@ class _RecentTransactionsSectionState extends State<RecentTransactionsSection> {
     return Container(
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
-        color: Colors.red.withOpacity(0.05),
+        color: Colors.red.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
@@ -929,7 +960,7 @@ class _TransactionTile extends StatelessWidget {
                 width: 40.w,
                 height: 40.h,
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.1),
+                  color: statusColor.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Center(
@@ -990,7 +1021,7 @@ class _TransactionTile extends StatelessWidget {
                       vertical: 2.h,
                     ),
                     decoration: BoxDecoration(
-                      color: statusColor.withOpacity(0.1),
+                      color: statusColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(6.r),
                     ),
                     child: Text(

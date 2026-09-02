@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../data/models/models.dart';
+
+import '../widgets/referral_field_code.dart';
 import 'auth_bloc/auth_bloc.dart';
 import 'auth_bloc/auth_event.dart';
 import 'auth_bloc/auth_state.dart';
@@ -27,6 +29,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   bool _acceptTerms = false;
+
+  // ✅ PARRAINAGE
+  String? _referralCode;
 
   @override
   void dispose() {
@@ -66,6 +71,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
         country: _countryController.text.trim().isEmpty
             ? null
             : _countryController.text.trim(),
+        // ✅ PARRAINAGE: passer le code validé
+        referralCode: _referralCode,
       );
 
       context.read<AuthBloc>().add(
@@ -83,19 +90,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
         title: Text('Créer un compte', style: TextStyle(fontSize: 18.sp)),
         elevation: 0,
         backgroundColor: Colors.transparent,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, size: 24.w),
-          onPressed: () => Navigator.pop(context),
-        ),
+        automaticallyImplyLeading: false,
       ),
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           state.when(
             initial: () {},
             loading: () {},
-            authenticated: (user) {
-              // Navigation gérée par le wrapper
-            },
+            authenticated: (user) {},
             unauthenticated: () {},
             error: (message) {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -157,7 +159,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           child: Hero(
                             tag: 'app_logo',
                             child: Image.asset(
-                              'assets/images/logo_pmoney.png',
+                              'assets/images/chm_logo.png',
                               height: 80.h,
                               width: 80.w,
                             ),
@@ -166,9 +168,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                         SizedBox(height: 24.h),
 
-                        // Titre
                         Text(
-                          'Rejoignez PMoney',
+                          'Rejoignez ChapMoney',
                           style: Theme.of(context).textTheme.headlineSmall
                               ?.copyWith(
                                 fontWeight: FontWeight.bold,
@@ -198,31 +199,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           textCapitalization: TextCapitalization.words,
                           textInputAction: TextInputAction.next,
                           style: TextStyle(fontSize: 16.sp),
-                          decoration: InputDecoration(
-                            labelText: 'Nom complet',
-                            hintText: 'John Doe',
-                            prefixIcon: Icon(Icons.person_outline, size: 24.w),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                                width: 1.5,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                            filled: true,
-                            fillColor: isDark
-                                ? Colors.grey[900]
-                                : Colors.grey[50],
+                          decoration: _inputDecoration(
+                            isDark: isDark,
+                            label: 'Nom complet',
+                            hint: 'John Doe',
+                            icon: Icons.person_outline,
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -244,31 +225,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           keyboardType: TextInputType.phone,
                           textInputAction: TextInputAction.next,
                           style: TextStyle(fontSize: 16.sp),
-                          decoration: InputDecoration(
-                            labelText: 'Numéro de téléphone',
-                            hintText: '+225 01 02 03 04 05',
-                            prefixIcon: Icon(Icons.phone_outlined, size: 24.w),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                                width: 1.5,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                            filled: true,
-                            fillColor: isDark
-                                ? Colors.grey[900]
-                                : Colors.grey[50],
+                          decoration: _inputDecoration(
+                            isDark: isDark,
+                            label: 'Numéro de téléphone',
+                            hint: '+225 01 02 03 04 05',
+                            icon: Icons.phone_outlined,
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -290,31 +251,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           keyboardType: TextInputType.emailAddress,
                           textInputAction: TextInputAction.next,
                           style: TextStyle(fontSize: 16.sp),
-                          decoration: InputDecoration(
-                            labelText: 'Email',
-                            hintText: 'exemple@email.com',
-                            prefixIcon: Icon(Icons.email_outlined, size: 24.w),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                                width: 1.5,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                            filled: true,
-                            fillColor: isDark
-                                ? Colors.grey[900]
-                                : Colors.grey[50],
+                          decoration: _inputDecoration(
+                            isDark: isDark,
+                            label: 'Email',
+                            hint: 'exemple@email.com',
+                            icon: Icons.email_outlined,
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -329,38 +270,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                         SizedBox(height: 16.h),
 
-                        // Pays (optionnel)
+                        // Pays
                         TextFormField(
                           controller: _countryController,
                           enabled: !isLoading,
                           textCapitalization: TextCapitalization.words,
                           textInputAction: TextInputAction.next,
                           style: TextStyle(fontSize: 16.sp),
-                          decoration: InputDecoration(
-                            labelText: 'Pays (optionnel)',
-                            hintText: 'Côte d\'Ivoire',
-                            prefixIcon: Icon(Icons.public_outlined, size: 24.w),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                                width: 1.5,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                            filled: true,
-                            fillColor: isDark
-                                ? Colors.grey[900]
-                                : Colors.grey[50],
+                          decoration: _inputDecoration(
+                            isDark: isDark,
+                            label: 'Pays (optionnel)',
+                            hint: 'Côte d\'Ivoire',
+                            icon: Icons.public_outlined,
                           ),
                         ),
 
@@ -373,45 +294,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           obscureText: _obscurePassword,
                           textInputAction: TextInputAction.next,
                           style: TextStyle(fontSize: 16.sp),
-                          decoration: InputDecoration(
-                            labelText: 'Mot de passe',
-                            hintText: '••••••••',
-                            prefixIcon: Icon(Icons.lock_outline, size: 24.w),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscurePassword
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
-                                size: 24.w,
+                          decoration:
+                              _inputDecoration(
+                                isDark: isDark,
+                                label: 'Mot de passe',
+                                hint: '••••••••',
+                                icon: Icons.lock_outline,
+                              ).copyWith(
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    size: 24.w,
+                                  ),
+                                  onPressed: () => setState(
+                                    () => _obscurePassword = !_obscurePassword,
+                                  ),
+                                ),
                               ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
-                              },
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                                width: 1.5,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                            filled: true,
-                            fillColor: isDark
-                                ? Colors.grey[900]
-                                : Colors.grey[50],
-                          ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
                               return 'Veuillez entrer un mot de passe';
@@ -433,46 +334,26 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           textInputAction: TextInputAction.done,
                           onFieldSubmitted: (_) => _handleSignUp(),
                           style: TextStyle(fontSize: 16.sp),
-                          decoration: InputDecoration(
-                            labelText: 'Confirmer le mot de passe',
-                            hintText: '••••••••',
-                            prefixIcon: Icon(Icons.lock_outline, size: 24.w),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscureConfirmPassword
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
-                                size: 24.w,
+                          decoration:
+                              _inputDecoration(
+                                isDark: isDark,
+                                label: 'Confirmer le mot de passe',
+                                hint: '••••••••',
+                                icon: Icons.lock_outline,
+                              ).copyWith(
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    _obscureConfirmPassword
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    size: 24.w,
+                                  ),
+                                  onPressed: () => setState(
+                                    () => _obscureConfirmPassword =
+                                        !_obscureConfirmPassword,
+                                  ),
+                                ),
                               ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscureConfirmPassword =
-                                      !_obscureConfirmPassword;
-                                });
-                              },
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                                width: 1.5,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                            filled: true,
-                            fillColor: isDark
-                                ? Colors.grey[900]
-                                : Colors.grey[50],
-                          ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
                               return 'Veuillez confirmer votre mot de passe';
@@ -481,6 +362,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               return 'Les mots de passe ne correspondent pas';
                             }
                             return null;
+                          },
+                        ),
+
+                        SizedBox(height: 20.h),
+
+                        // ═══════════════════════════════════════
+                        // ✅ PARRAINAGE — Champ code parrainage
+                        // ═══════════════════════════════════════
+                        ReferralCodeField(
+                          onCodeValidated: (code) {
+                            setState(() => _referralCode = code);
                           },
                         ),
 
@@ -575,25 +467,27 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
-                              'Vous avez déjà un compte ? ',
-                              style: TextStyle(
-                                color: Colors.grey[600],
-                                fontSize: 14.sp,
+                            Expanded(
+                              child: Text(
+                                'Vous avez déjà un compte ? ',
+                                style: TextStyle(
+                                  color: Colors.grey[600],
+                                  fontSize: 14.sp,
+                                ),
                               ),
                             ),
-                            TextButton(
-                              onPressed: isLoading
-                                  ? null
-                                  : () {
-                                      Navigator.pop(context);
-                                    },
-                              child: Text(
-                                'Se connecter',
-                                style: TextStyle(
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14.sp,
+                            Expanded(
+                              child: TextButton(
+                                onPressed: isLoading
+                                    ? null
+                                    : () => Navigator.pop(context),
+                                child: Text(
+                                  'Se connecter',
+                                  style: TextStyle(
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14.sp,
+                                  ),
                                 ),
                               ),
                             ),
@@ -608,6 +502,31 @@ class _SignUpScreenState extends State<SignUpScreen> {
           );
         },
       ),
+    );
+  }
+
+  // Helper pour réduire la duplication des InputDecoration
+  InputDecoration _inputDecoration({
+    required bool isDark,
+    required String label,
+    required String hint,
+    required IconData icon,
+  }) {
+    return InputDecoration(
+      labelText: label,
+      hintText: hint,
+      prefixIcon: Icon(icon, size: 24.w),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12.r),
+        borderSide: BorderSide(color: Colors.grey[300]!, width: 1.5),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12.r),
+        borderSide: BorderSide(color: AppColors.primary, width: 2),
+      ),
+      filled: true,
+      fillColor: isDark ? Colors.grey[900] : Colors.grey[50],
     );
   }
 }

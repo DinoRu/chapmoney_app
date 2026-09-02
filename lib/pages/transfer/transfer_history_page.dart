@@ -191,7 +191,7 @@ class _TransferHistoryView extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: _getStatusColor(status.apiValue).withOpacity(0.1),
+        color: _getStatusColor(status.apiValue).withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(color: _getStatusColor(status.apiValue)),
       ),
@@ -315,7 +315,7 @@ class _TransferHistoryView extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Text(status.emoji, style: TextStyle(fontSize: 10.sp)),
@@ -375,7 +375,7 @@ class _TransferHistoryView extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: color),
       ),
@@ -542,7 +542,7 @@ class _TransferHistoryView extends StatelessWidget {
     Color color,
   ) {
     final currentStatus = context.read<TransferHistoryBloc>().state.maybeWhen(
-      loaded: (_, __, statusFilter) => statusFilter,
+      loaded: (_, _, statusFilter) => statusFilter,
       orElse: () => null,
     );
 
@@ -551,7 +551,7 @@ class _TransferHistoryView extends StatelessWidget {
     return Card(
       margin: EdgeInsets.only(bottom: 8.h),
       elevation: isSelected ? 4 : 0,
-      color: isSelected ? color.withOpacity(0.1) : null,
+      color: isSelected ? color.withValues(alpha: 0.1) : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12.r),
         side: BorderSide(
@@ -563,7 +563,7 @@ class _TransferHistoryView extends StatelessWidget {
         leading: Container(
           padding: EdgeInsets.all(8.w),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8.r),
           ),
           child: Icon(icon, color: color, size: 20.w),

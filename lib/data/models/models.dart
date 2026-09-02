@@ -41,6 +41,7 @@ class UserCreate with _$UserCreate {
     required String password,
     String? country,
     @JsonKey(name: 'profile_picture_url') String? profilePictureUrl,
+    @JsonKey(name: 'referral_code') String? referralCode,
     @Default(UserRole.user) UserRole role,
   }) = _UserCreate;
 
@@ -71,6 +72,7 @@ class UserWithToken with _$UserWithToken {
     String? country,
     @JsonKey(name: 'profile_picture_url') String? profilePictureUrl,
     required UserRole role,
+    @JsonKey(name: 'referral_code') String? referralCode,
     @JsonKey(name: 'created_at') required DateTime createdAt,
     @JsonKey(name: 'updated_at') required DateTime updatedAt,
     @JsonKey(name: 'access_token') required String accessToken,

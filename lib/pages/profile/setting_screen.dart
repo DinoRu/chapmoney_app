@@ -109,8 +109,8 @@ class SettingsPage extends StatelessWidget {
         padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
           color: isSelected
-              ? Colors.blue.withOpacity(0.2)
-              : Colors.grey.withOpacity(0.1),
+              ? Colors.blue.withValues(alpha: 0.2)
+              : Colors.grey.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Icon(
@@ -192,8 +192,8 @@ class SettingsPage extends StatelessWidget {
         padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
           color: isSelected
-              ? Colors.blue.withOpacity(0.2)
-              : Colors.grey.withOpacity(0.1),
+              ? Colors.blue.withValues(alpha: 0.2)
+              : Colors.grey.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Text(flag, style: TextStyle(fontSize: 24.sp)),
